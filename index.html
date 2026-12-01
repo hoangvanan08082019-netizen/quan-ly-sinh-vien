@@ -13,51 +13,112 @@
 
 <body>
     <header class="page-header">
-        <div>
-            <h1>Quản lý điểm sinh viên</h1>
-            <p>Lớp CNTT1-K18 · Học kỳ 1</p>
+        <div class="header-inner">
+            <div>
+                <h1>Quản lý điểm sinh viên</h1>
+                <p>Lớp CNTT1-K18 · Học kỳ 1</p>
+            </div>
+
+            <nav class="main-nav" aria-label="Điều hướng trang">
+                <button type="button" class="nav-tab active" data-view="grades" aria-current="page">
+                    Bảng điểm
+                </button>
+                <button type="button" class="nav-tab" data-view="statistics">
+                    Thống kê
+                </button>
+                <button type="button" class="nav-tab" data-view="compare">
+                    So sánh
+                </button>
+            </nav>
         </div>
     </header>
 
     <main class="container">
-        <section class="summary">
-            <div class="summary-card">
-                <span>Tổng sinh viên</span>
-                <strong id="totalStudents">0</strong>
-            </div>
-            <div class="summary-card">
-                <span>Điểm trung bình lớp</span>
-                <strong id="classAverage">0.00</strong>
-            </div>
-            <div class="summary-card">
-                <span>Sinh viên đạt học bổng</span>
-                <strong id="scholarshipCount">0</strong>
-            </div>
-        </section>
+        <div id="loadingMessage" class="message">Đang tải dữ liệu...</div>
+        <div id="errorMessage" class="message error" hidden></div>
 
-        <section class="panel">
-            <div class="panel-heading">
-                <div>
-                    <h2>Bảng điểm của lớp</h2>
-                    <p>Chọn một sinh viên để xem điểm chi tiết.</p>
+        <div class="view-section" data-view-panel="grades">
+            <section class="summary">
+                <div class="summary-card">
+                    <span>Tổng sinh viên</span>
+                    <strong id="totalStudents">0</strong>
+                </div>
+                <div class="summary-card">
+                    <span>Điểm trung bình lớp</span>
+                    <strong id="classAverage">0.00</strong>
+                </div>
+                <div class="summary-card">
+                    <span>Sinh viên đạt học bổng</span>
+                    <strong id="scholarshipCount">0</strong>
+                </div>
+                <div class="summary-card">
+                    <span>Tổng quỹ học bổng</span>
+                    <strong id="totalScholarshipFund">100.000.000 ₫</strong>
+                </div>
+            </section>
+
+            <section class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Bảng điểm của lớp</h2>
+                        <p>Chọn "Xem / Sửa" để xem chi tiết hoặc cập nhật điểm thành phần của sinh viên.</p>
+                    </div>
+
+                    <div class="toolbar-controls">
+                        <select id="sortSelect" aria-label="Sắp xếp danh sách sinh viên">
+                            <option value="default">Sắp xếp: Mặc định (Mã SV)</option>
+                            <option value="name-asc">Sắp xếp: Tên tiếng Việt (A → Z)</option>
+                            <option value="rank-asc">Sắp xếp: Thứ hạng học bổng</option>
+                        </select>
+
+                        <input type="search" id="searchInput" placeholder="Tìm theo mã hoặc tên sinh viên..."
+                            aria-label="Tìm sinh viên">
+                    </div>
                 </div>
 
-                <input type="search" id="searchInput" placeholder="Tìm theo mã hoặc tên sinh viên..."
-                    aria-label="Tìm sinh viên">
-            </div>
+                <div class="table-wrapper">
+                    <table id="studentTable">
+                        <thead id="tableHead"></thead>
+                        <tbody id="studentTableBody"></tbody>
+                    </table>
+                </div>
 
-            <div id="loadingMessage" class="message">Đang tải dữ liệu...</div>
-            <div id="errorMessage" class="message error" hidden></div>
+                <p id="resultCount" class="result-count"></p>
+            </section>
+        </div>
 
-            <div class="table-wrapper">
-                <table id="studentTable">
-                    <thead id="tableHead"></thead>
-                    <tbody id="studentTableBody"></tbody>
-                </table>
-            </div>
+        <div class="view-section" data-view-panel="statistics" hidden>
+            <div id="statisticsContent" class="stats-layout"></div>
+        </div>
 
-            <p id="resultCount" class="result-count"></p>
-        </section>
+        <div class="view-section" data-view-panel="compare" hidden>
+            <section class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>So sánh kết quả học tập</h2>
+                        <p>Chọn hai sinh viên để đối chiếu điểm 5 môn học và điểm trung bình học kỳ.</p>
+                    </div>
+                </div>
+
+                <div class="compare-controls">
+                    <div class="compare-select-group">
+                        <label for="compareStudentA">Sinh viên 1</label>
+                        <select id="compareStudentA"></select>
+                    </div>
+
+                    <button type="button" id="swapCompareBtn" class="swap-button" title="Hoán đổi hai sinh viên">
+                        ⇄ Hoán đổi
+                    </button>
+
+                    <div class="compare-select-group">
+                        <label for="compareStudentB">Sinh viên 2</label>
+                        <select id="compareStudentB"></select>
+                    </div>
+                </div>
+
+                <div id="compareResult"></div>
+            </section>
+        </div>
     </main>
 
     <div id="studentModal" class="modal" hidden>

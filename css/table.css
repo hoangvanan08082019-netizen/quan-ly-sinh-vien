@@ -10,7 +10,7 @@ table {
 }
 
 #studentTable {
-    min-width: 1200px;
+    min-width: 1350px;
 }
 
 th,
@@ -36,9 +36,34 @@ td.student-name {
     font-weight: 600;
 }
 
+td.text-left {
+    text-align: left;
+    white-space: normal;
+}
+
+.empty-row {
+    padding: 24px;
+    color: #64748b;
+}
+
+.rank-pill {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: #f1f5f9;
+    color: #334155;
+    font-weight: 700;
+    font-size: 12px;
+}
+
 .average-score {
     font-weight: 700;
     color: #1e40af;
+}
+
+.score-fail {
+    color: #dc2626;
+    font-weight: 700;
 }
 
 .classification {
@@ -47,6 +72,39 @@ td.student-name {
     border-radius: 5px;
     background: #e8f2ff;
     color: #1d4ed8;
+}
+
+.scholarship-badge {
+    display: inline-block;
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.scholarship-badge.tier-1 {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.scholarship-badge.tier-2 {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.scholarship-badge.tier-3 {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.scholarship-badge.tier-none {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+.scholarship-amount {
+    font-weight: 600;
+    color: #0f172a;
 }
 
 .detail-button {
@@ -62,10 +120,49 @@ td.student-name {
 }
 
 .detail-table {
-    min-width: 600px;
+    min-width: 650px;
 }
 
 .detail-table th,
 .detail-table td {
     padding: 10px;
+}
+
+.stats-table,
+.compare-table {
+    min-width: 720px;
+}
+
+.component-scores {
+    display: block;
+    margin-top: 2px;
+    font-size: 11px;
+    color: #64748b;
+    font-weight: 400;
+}
+
+.score-winner {
+    background: #f0fdf4;
+    color: #15803d;
+}
+
+.diff-positive {
+    color: #15803d;
+    font-weight: 700;
+}
+
+.diff-negative {
+    color: #dc2626;
+    font-weight: 700;
+}
+
+.diff-equal {
+    color: #64748b;
+    font-weight: 600;
+}
+
+.compare-total-row td {
+    background: #f8fafc;
+    border-top: 2px solid #cbd5e1;
+    font-size: 14px;
 }
